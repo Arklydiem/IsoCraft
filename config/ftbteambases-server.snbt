@@ -13,7 +13,7 @@
 		# 2+ = extend the autoclaim distance out by 1 chunk per amount beyond 1
 		# Default: 0
 		# Range: 0 ~ 2147483647
-		lobby_radius: 0
+		lobby_radius: 2
 		
 		# Shape to be autoclaimed
 		# Default: "square"
@@ -108,12 +108,12 @@
 		# Y position at which the lobby structure will be pasted into the level. Note: too near world min/max build height may result in parts of the structure being cut off - beware.
 		# Default: 0
 		# Range: -64 ~ 256
-		lobby_y_pos: 0
+		lobby_y_pos: 99
 	}
 	nether: {
 		# When set to true, nether portals may be constructed in team dimensions
 		# Default: true
-		allow_nether_portals: true
+		allow_nether_portals: false
 		
 		# When 'team_specific_nether_entry_point' is true, this is the maximum distance from XZ=(0,0) this spot can be. Must be greater than 'min_dist_from_origin'.
 		# Default: 25000
@@ -147,7 +147,7 @@
 		# The chunk generator to use. SIMPLE_VOID (void dim, one biome), MULTI_BIOME_VOID (void dim, overworld-like biome distribution) and CUSTOM (full worldgen, customisable biome source & noise settings)
 		# Default: "multi_biome_void"
 		# Valid values: "multi_biome_void", "custom"
-		chunk_generator: "multi_biome_void"
+		chunk_generator: "custom"
 		
 		# If true, then any entities saved in the starting structure NBT will be included when the structure is generated
 		# Default: true
@@ -156,14 +156,14 @@
 		# DEFAULT: generate features in non-void worlds, don't generate in void worlds; NEVER: never generate; ALWAYS: always generate
 		# Default: "default"
 		# Valid values: "default", "never", "always"
-		feature_gen: "default"
+		feature_gen: "never"
 		
 		# Only used by the CUSTOM generator; resource location for the noise settings to use.
 		# Default: "minecraft:overworld"
-		noise_settings: "minecraft:overworld"
+		noise_settings: "isocraft:void"
 		
 		# Only used by the CUSTOM and SIMPLE_VOID generators; if non-empty (e.g. 'minecraft:the_void'), the dimension will generate with only this biome. If empty, CUSTOM generator will use either 'biome_source_from_dimension' or an overworld-like biome distribution, and SIMPLE_VOID will use 'minecraft:the_void'
 		# Default: ""
-		single_biome_id: ""
+		single_biome_id: "minecraft:forest"
 	}
 }
