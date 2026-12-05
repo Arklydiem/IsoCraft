@@ -138,15 +138,15 @@
 		# Default: true
 		entity_heads: true
 		entity_icon: {
-			"minecraft:zombie": true
-			"minecraft:bat": true
 			"minecraft:glow_squid": true
 			"minecraft:squid": true
+			"minecraft:bat": true
 			"minecraft:salmon": false
-			"minecraft:sheep": true
-			"minecraft:creeper": true
-			"minecraft:spider": true
 			"minecraft:drowned": true
+			"minecraft:sheep": true
+			"minecraft:spider": true
+			"minecraft:zombie": true
+			"minecraft:creeper": true
 			"minecraft:skeleton": true
 		}
 		
