@@ -1,0 +1,15 @@
+{
+  "id": "isocraft:starter_island",
+  "display": {
+    "description": "IsoCraft Starter Island"
+  },
+  "construction": {
+    "structure_location": "isocraft:starter_island",
+    "y_pos": 99
+  },
+  "spawn_offset": [-1, 0, 0],
+  "dimension": {
+    "private": false,
+    "dimension_id": "ftbteambases:bases"
+  }
+}

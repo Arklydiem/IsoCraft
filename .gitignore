@@ -26,3 +26,9 @@
 # Temporary spark profiler data
 /config/spark/tmp/
 /config/spark/tmp-client/
+
+# Generated mod diagnostics and runtime data
+/.mixin.out/
+/quantified-api.log
+/config/QuantifiedAPI/cache/
+/ftbteambases/pending_purge.json

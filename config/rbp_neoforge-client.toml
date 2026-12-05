@@ -1,0 +1,4 @@
+#Enable random block placer mode
+enableRandomPlacer = false
+#Default key to toggle random placer mode (default: V)
+toggleKey = "key.keyboard.v"
