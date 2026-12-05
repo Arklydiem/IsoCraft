@@ -4,17 +4,21 @@ const pebbleLabelMethod = 'drawString(net.minecraft.client.gui.Font,net.minecraf
 const pebbleHarvestingMaterials = ['granite', 'diorite', 'andesite', 'calcite', 'tuff']
 const pebbleHarvestingEntries = [
     { source: 'minecraft:dirt', output: pebbleHarvestingIcon, count: 1, chance: '75%' },
-    { source: 'minecraft:grass_block', output: pebbleHarvestingIcon, count: 1, chance: '75%' },
-    { source: 'omnicomp:cobblestone_1x', output: pebbleHarvestingIcon, count: 1, chance: '100%', bonus: true },
-    { source: 'omnicomp:cobblestone_2x', output: pebbleHarvestingIcon, count: 2, chance: '100%' }
+    { source: 'minecraft:grass_block', output: pebbleHarvestingIcon, count: 1, chance: '75%' }
 ]
 
-pebbleHarvestingMaterials.forEach(material => {
-    const output = `havenpebbles:${material}_pebble`
-    pebbleHarvestingEntries.push(
-        { source: `omnicomp:${material}_1x`, output: output, count: 1, chance: '100%' },
-        { source: `omnicomp:${material}_2x`, output: output, count: 2, chance: '100%' }
-    )
+const pebbleHarvestingRocks = ['cobblestone'].concat(pebbleHarvestingMaterials)
+pebbleHarvestingRocks.forEach(rock => {
+    const pebbleMaterial = rock === 'cobblestone' ? 'stone' : rock
+    for (let level = 1; level <= 9; level++) {
+        pebbleHarvestingEntries.push({
+            source: `allthecompressed:${rock}_${level}x`,
+            output: level <= 4 ? `havenpebbles:${pebbleMaterial}_pebble` : `minecraft:${rock}`,
+            count: level,
+            chance: '100%',
+            bonus: rock === 'cobblestone' && level === 1
+        })
+    }
 })
 
 KubeJEIEvents.registerCategories(event => {

@@ -11,39 +11,44 @@ function canCollectPebbles(event) {
     return heldItem.isEmpty() || /^havenpebbles:[a-z_]+_pebble$/.test(heldItem.id)
 }
 
-function dropPebbles(event, material, count) {
-    const stack = Item.of(`havenpebbles:${material}_pebble`, count)
+function dropHarvestItem(event, itemId, count) {
+    const stack = Item.of(itemId, count)
     event.getBlock().popItemFromFace(stack, event.getFacing())
 }
 
 function rollGroundPebble(event) {
     if (canCollectPebbles(event) && Math.random() < 0.75) {
-        dropPebbles(event, 'stone', 1)
+        dropHarvestItem(event, 'havenpebbles:stone_pebble', 1)
     }
 }
 
 BlockEvents.rightClicked('minecraft:dirt', rollGroundPebble)
 BlockEvents.rightClicked('minecraft:grass_block', rollGroundPebble)
 
-function registerCompressedPebbles(blockId, material, count, bonusChance) {
+function registerCompressedHarvest(rock, pebbleMaterial, level) {
+    const blockId = `allthecompressed:${rock}_${level}x`
+    const output = level <= 4 ? `havenpebbles:${pebbleMaterial}_pebble` : `minecraft:${rock}`
+    const hasBonus = rock === 'cobblestone' && level === 1
+
     BlockEvents.rightClicked(blockId, event => {
         if (!canCollectPebbles(event)) {
             return
         }
 
-        dropPebbles(event, material, count)
-        if (bonusChance && Math.random() < bonusChance) {
+        dropHarvestItem(event, output, level)
+        if (hasBonus && Math.random() < 0.2) {
             const bonusIndex = Math.floor(Math.random() * compressedPebbleMaterials.length)
-            dropPebbles(event, compressedPebbleMaterials[bonusIndex], 1)
+            dropHarvestItem(event, `havenpebbles:${compressedPebbleMaterials[bonusIndex]}_pebble`, 1)
         }
         event.getLevel().playSound(null, event.getBlock().getPos().above(),
             PebbleSoundEvents.BEEHIVE_ENTER, PebbleSoundSource.PLAYERS, 0.75, 0.75)
     })
 }
 
-registerCompressedPebbles('omnicomp:cobblestone_1x', 'stone', 1, 0.2)
-registerCompressedPebbles('omnicomp:cobblestone_2x', 'stone', 2)
-for (const material of compressedPebbleMaterials) {
-    registerCompressedPebbles(`omnicomp:${material}_1x`, material, 1)
-    registerCompressedPebbles(`omnicomp:${material}_2x`, material, 2)
-}
+const compressedHarvestRocks = ['cobblestone'].concat(compressedPebbleMaterials)
+compressedHarvestRocks.forEach(rock => {
+    const pebbleMaterial = rock === 'cobblestone' ? 'stone' : rock
+    for (let level = 1; level <= 9; level++) {
+        registerCompressedHarvest(rock, pebbleMaterial, level)
+    }
+})

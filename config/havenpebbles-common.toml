@@ -4,11 +4,11 @@ enablePebbles = false
 emitPebbleSound = true
 #Block to pebble mappings
 blockPebbleMappings = [
-    "omnicomp:cobblestone_1x;havenpebbles:stone_pebble:1",
-    "omnicomp:cobblestone_2x;havenpebbles:granite_pebble:1,havenpebbles:diorite_pebble:1,havenpebbles:andesite_pebble:1,havenpebbles:calcite_pebble:1,havenpebbles:tuff_pebble:1",
-    "omnicomp:granite_2x;havenpebbles:granite_pebble:1",
-    "omnicomp:diorite_2x;havenpebbles:diorite_pebble:1",
-    "omnicomp:andesite_2x;havenpebbles:andesite_pebble:1",
-    "omnicomp:calcite_2x;havenpebbles:calcite_pebble:1",
-    "omnicomp:tuff_2x;havenpebbles:tuff_pebble:1"
+    "allthecompressed:cobblestone_1x;havenpebbles:stone_pebble:1",
+    "allthecompressed:cobblestone_2x;havenpebbles:granite_pebble:1,havenpebbles:diorite_pebble:1,havenpebbles:andesite_pebble:1,havenpebbles:calcite_pebble:1,havenpebbles:tuff_pebble:1",
+    "allthecompressed:granite_2x;havenpebbles:granite_pebble:1",
+    "allthecompressed:diorite_2x;havenpebbles:diorite_pebble:1",
+    "allthecompressed:andesite_2x;havenpebbles:andesite_pebble:1",
+    "allthecompressed:calcite_2x;havenpebbles:calcite_pebble:1",
+    "allthecompressed:tuff_2x;havenpebbles:tuff_pebble:1"
 ]
