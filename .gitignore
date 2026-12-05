@@ -33,3 +33,5 @@
 /quantified-api.log
 /config/QuantifiedAPI/cache/
 /ftbteambases/pending_purge.json
+
+lookupHistory.json
