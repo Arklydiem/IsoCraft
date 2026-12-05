@@ -1,6 +1,6 @@
 const PebbleSoundEvents = Java.loadClass('net.minecraft.sounds.SoundEvents')
 const PebbleSoundSource = Java.loadClass('net.minecraft.sounds.SoundSource')
-const compressedPebbleMaterials = ['granite', 'diorite', 'andesite', 'calcite', 'tuff']
+const compressedPebbleMaterials = ['granite', 'diorite', 'andesite', 'calcite', 'tuff', 'deepslate']
 
 function canCollectPebbles(event) {
     if (String(event.getHand()) !== 'MAIN_HAND' || !event.getPlayer().isCrouching()) {

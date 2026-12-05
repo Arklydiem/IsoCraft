@@ -1,7 +1,8 @@
 const pebbleHarvestingCategory = 'isocraft:pebble_harvesting'
 const pebbleHarvestingIcon = 'havenpebbles:stone_pebble'
 const pebbleLabelMethod = 'drawString(net.minecraft.client.gui.Font,net.minecraft.network.chat.Component,int,int,int,boolean)'
-const pebbleHarvestingMaterials = ['granite', 'diorite', 'andesite', 'calcite', 'tuff']
+const pebbleHarvestingMaterials = ['granite', 'diorite', 'andesite', 'calcite', 'tuff', 'deepslate']
+const pebbleBonusSlotSpacing = 24
 const pebbleHarvestingEntries = [
     { source: 'minecraft:dirt', output: pebbleHarvestingIcon, count: 1, chance: '75%' },
     { source: 'minecraft:grass_block', output: pebbleHarvestingIcon, count: 1, chance: '75%' }
@@ -36,7 +37,7 @@ KubeJEIEvents.registerCategories(event => {
 
             if (data.bonus) {
                 pebbleHarvestingMaterials.forEach((material, index) => {
-                    layout.addOutputSlot(8 + index * 29, 62).addItemStack(Item.of(`havenpebbles:${material}_pebble`))
+                    layout.addOutputSlot(8 + index * pebbleBonusSlotSpacing, 62).addItemStack(Item.of(`havenpebbles:${material}_pebble`))
                 })
             }
         }
@@ -56,7 +57,7 @@ KubeJEIEvents.registerCategories(event => {
             if (data.bonus) {
                 drawLabel('Secondary output (20%)', 8, 49)
                 for (let index = 0; index < pebbleHarvestingMaterials.length; index++) {
-                    guiHelper.slotDrawable.draw(graphics, 7 + index * 29, 61)
+                    guiHelper.slotDrawable.draw(graphics, 7 + index * pebbleBonusSlotSpacing, 61)
                 }
             }
         }

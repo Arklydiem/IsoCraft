@@ -1,0 +1,10 @@
+[
+  {"version":2},
+  {"ingredient":{"id":"havenpebbles:tuff_pebble"},"type":"item_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"havenpebbles:stone_pebble"},"type":"item_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"havenpebbles:diorite_pebble"},"type":"item_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"havenpebbles:calcite_pebble"},"type":"item_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"havenpebbles:andesite_pebble"},"type":"item_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"havenpebbles:deepslate_pebble"},"type":"item_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"exdeorum:oak_sieve"},"type":"item_stack","bookmarkType":"INGREDIENT"}
+]
