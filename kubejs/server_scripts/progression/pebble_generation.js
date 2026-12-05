@@ -25,21 +25,25 @@ function rollGroundPebble(event) {
 BlockEvents.rightClicked('minecraft:dirt', rollGroundPebble)
 BlockEvents.rightClicked('minecraft:grass_block', rollGroundPebble)
 
-function registerCompressedPebbles(blockId, materials, count) {
+function registerCompressedPebbles(blockId, material, count, bonusChance) {
     BlockEvents.rightClicked(blockId, event => {
         if (!canCollectPebbles(event)) {
             return
         }
 
-        const material = materials[Math.floor(Math.random() * materials.length)]
         dropPebbles(event, material, count)
+        if (bonusChance && Math.random() < bonusChance) {
+            const bonusIndex = Math.floor(Math.random() * compressedPebbleMaterials.length)
+            dropPebbles(event, compressedPebbleMaterials[bonusIndex], 1)
+        }
         event.getLevel().playSound(null, event.getBlock().getPos().above(),
             PebbleSoundEvents.BEEHIVE_ENTER, PebbleSoundSource.PLAYERS, 0.75, 0.75)
     })
 }
 
-registerCompressedPebbles('omnicomp:cobblestone_1x', compressedPebbleMaterials, 1)
-registerCompressedPebbles('omnicomp:cobblestone_2x', ['stone'], 2)
+registerCompressedPebbles('omnicomp:cobblestone_1x', 'stone', 1, 0.2)
+registerCompressedPebbles('omnicomp:cobblestone_2x', 'stone', 2)
 for (const material of compressedPebbleMaterials) {
-    registerCompressedPebbles(`omnicomp:${material}_2x`, [material], 2)
+    registerCompressedPebbles(`omnicomp:${material}_1x`, material, 1)
+    registerCompressedPebbles(`omnicomp:${material}_2x`, material, 2)
 }
