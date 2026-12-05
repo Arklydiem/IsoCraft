@@ -28,6 +28,7 @@
 /config/spark/tmp-client/
 
 # Generated mod diagnostics and runtime data
+/.cache/
 /.mixin.out/
 /quantified-api.log
 /config/QuantifiedAPI/cache/
